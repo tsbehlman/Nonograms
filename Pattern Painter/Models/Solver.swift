@@ -16,6 +16,13 @@ struct SolverAttempt: Codable {
     var newStates: [TileState]
     var madeProgress = false
     var complete = false
+
+    func actualStates(in puzzle: Puzzle) -> [TileState] {
+        switch axis {
+        case .horizontal: newStates.indices.map { columnIndex in puzzle.tile(row: index, column: columnIndex) }
+        case .vertical: newStates.indices.map { rowIndex in puzzle.tile(row: rowIndex, column: index) }
+        }
+    }
 }
 
 struct Solver: Codable {

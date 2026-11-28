@@ -202,7 +202,14 @@ final class GameState: RepresentableWithCoding {
             }
         }
         isEmpty = false
-        hint = nil
+        if let hint {
+            let hintSolved = zip(hint.newStates, hint.actualStates(in: puzzle)).allSatisfy { (hintState, actualState) in
+                hintState == .blank || hintState == actualState
+            }
+            if hintSolved {
+                self.hint = nil
+            }
+        }
     }
 
     func clear() {

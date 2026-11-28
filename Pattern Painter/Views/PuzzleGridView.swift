@@ -158,7 +158,7 @@ struct PuzzleGridView: View {
                         ZStack(alignment: .topLeading) {
                             DraggablePuzzleTilesView()
                             if let hint = gameState.hint {
-                                HintOverlayView(hint: hint)
+                                HintOverlayView(hint: hint, puzzle: gameState.puzzle)
                                     .allowsHitTesting(false)
                             }
                         }

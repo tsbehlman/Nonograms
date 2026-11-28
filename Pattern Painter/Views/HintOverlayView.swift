@@ -99,14 +99,16 @@ struct HintTileView: View {
 
 struct HintOverlayView: View {
     let hint: SolverAttempt
+    let puzzle: Puzzle
 
     var body: some View {
+        let actualStates = hint.actualStates(in: puzzle)
         ZStack(alignment: .topLeading) {
             ForEach(hint.minRanges.indices, id: \.self) { rangeIndex in
                 HintOutlineView(hint: hint, minRange: hint.minRanges[rangeIndex], maxRange: hint.maxRanges[rangeIndex])
             }
             ForEach(hint.newStates.indices, id: \.self) { stateIndex in
-                if hint.newStates[stateIndex] != hint.oldStates[stateIndex] {
+                if hint.newStates[stateIndex] != hint.oldStates[stateIndex] && hint.newStates[stateIndex] != actualStates[stateIndex] {
                     HintTileView(hint: hint, stateIndex: stateIndex)
                 }
             }
