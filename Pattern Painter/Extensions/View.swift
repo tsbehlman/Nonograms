@@ -15,4 +15,12 @@ extension View {
             return AnyView(self)
         }
     }
+
+    func when(_ condition: Bool, @ViewBuilder then thenView: (Self) -> some View, @ViewBuilder else elseView: (Self) -> some View) -> some View {
+        if condition {
+            return AnyView(thenView(self))
+        } else {
+            return AnyView(elseView(self))
+        }
+    }
 }

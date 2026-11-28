@@ -36,8 +36,10 @@ struct ControlView: View {
     @Binding var showNewGame: Bool
     @State var showClearDialog = false
 
+    @Environment(\.orientation) var orientation
+
     var body: some View {
-        HStack(spacing: 12) {
+        CustomStack(reversed: orientation.axis == .horizontal, axis: orientation.axis.opposing, spacing: 12) {
             StaggeredStack(angle: .degrees(-45), spacing: 16) {
                 ControlIconButton(icon: "gearshape")
                     .onTapGesture {

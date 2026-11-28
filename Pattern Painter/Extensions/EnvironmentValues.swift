@@ -7,8 +7,15 @@
 
 import SwiftUI
 
+let defaultGameState = GameState()
+
+struct Orientation {
+    let axis: Axis
+    let flipped: Bool
+}
+
 extension EnvironmentValues {
-    @Entry var gameState = GameState()
+    @Entry var gameState = defaultGameState
     @Entry var puzzleMetrics = PuzzleMetrics(
         width: 5,
         height: 5,
@@ -19,4 +26,5 @@ extension EnvironmentValues {
         height: 5,
         tileSize: AppDefaults.minTileSize
     )
+    @Entry var orientation = Orientation(axis: .vertical, flipped: false)
 }

@@ -19,4 +19,20 @@ extension Vec2 {
     init(_ cgPoint: CGPoint) {
         self.init(cgPoint.x, cgPoint.y)
     }
+
+    init(_ cgSize: CGSize) {
+        self.init(cgSize.width, cgSize.height)
+    }
+}
+
+extension CGPoint {
+    init(_ vec2: Vec2) {
+        self.init(x: vec2.x, y: vec2.y)
+    }
+}
+
+extension CGSize {
+    init(_ vec2: Vec2) {
+        self.init(width: vec2.x, height: vec2.y)
+    }
 }

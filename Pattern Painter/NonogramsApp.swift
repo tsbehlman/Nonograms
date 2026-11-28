@@ -26,7 +26,9 @@ struct NonogramsAppView: View {
 
     var body: some View {
         if let unwrapped = Binding($gameState) {
-            PuzzleSolveView(gameState: unwrapped)
+            OrientationProvider {
+                PuzzleSolveView(gameState: unwrapped)
+            }
         } else {
             Color.clear.task {
                 self.gameState = GameState().newGame(width: puzzleWidth, height: puzzleHeight, difficulty: difficulty, validate: validate, autofill: autofill)
